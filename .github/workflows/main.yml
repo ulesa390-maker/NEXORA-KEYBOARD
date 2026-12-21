@@ -3,8 +3,7 @@ name: Build NEXORA KEYBOARD APK
 on:
   workflow_dispatch:
   push:
-    branches:
-      - main
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,6 +14,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Extract project
+        run: unzip -o NEXORA-KEYBOARD.zip -d .
+
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -24,14 +26,13 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      - name: Install Android SDK
+      - name: Install SDK
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
 
       - name: Build APK
         run: gradle assembleDebug
 
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
           name: NEXORA-KEYBOARD
           path: app/build/outputs/apk/debug/app-debug.apk
